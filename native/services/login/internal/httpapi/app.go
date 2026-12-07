@@ -304,6 +304,7 @@ func (a *App) handleQRRoot(w http.ResponseWriter, r *http.Request) {
 		"session_id":  img.Session.ID,
 		"status":      img.Session.Status,
 		"image_url":   "/qr/" + img.Session.ID + "/image",
+		"qrcode_url": img.Session.QRCodeURL,
 		"created_at":  img.Session.CreatedAt.UnixMilli(),
 		"expires_at":  img.Session.CreatedAt.Add(a.cfg.QRSessionTTL).UnixMilli(),
 		"ttl_seconds": int(a.cfg.QRSessionTTL.Seconds()),
